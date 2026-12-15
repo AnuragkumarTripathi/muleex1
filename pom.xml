@@ -13,6 +13,7 @@
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <app.runtime>4.6.0</app.runtime>
+    <mule.version>4.6.0</mule.version>
     <mule.maven.plugin.version>4.1.1</mule.maven.plugin.version>
   </properties>
 
@@ -30,25 +31,11 @@
         <extensions>true</extensions>
         <configuration>
           <classifier>mule-application</classifier>
-          <cloudhub2Deployment>
-            <uri>https://anypoint.mulesoft.com</uri>
-            <provider>MC</provider>
-            <environment>${env}</environment>
-            <target>${target}</target>
+          <standaloneDeployment>
+            <muleHome>${mule.home}</muleHome>
             <muleVersion>${mule.version}</muleVersion>
-            <username>${anypoint.username}</username>
-            <password>${anypoint.password}</password>
-            <applicationName>${appname}</applicationName>
-            <replicas>${workers}</replicas>
-            <vCores>${vCore}</vCores>
-            <deploymentSettings>
-              <http>
-                <inbound>
-                  <publicUrl>${appname}.cloudhub.io</publicUrl>
-                </inbound>
-              </http>
-            </deploymentSettings>
-          </cloudhub2Deployment>
+            <applicationName>hello-world</applicationName>
+          </standaloneDeployment>
         </configuration>
       </plugin>
     </plugins>
