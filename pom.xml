@@ -30,6 +30,19 @@
         <extensions>true</extensions>
         <configuration>
           <classifier>mule-application</classifier>
+          <cloudHubDeployment>
+            <uri>https://anypoint.mulesoft.com</uri>
+            <muleVersion>${mule.version}</muleVersion>
+            <username>${anypoint.username}</username>
+            <password>${anypoint.password}</password>
+            <applicationName>${appname}</applicationName>
+            <environment>${env}</environment>
+            <businessGroup>${business}</businessGroup>
+            <region>us-east-1</region>
+            <workerType>${vCore}</workerType>
+            <workers>${workers}</workers>
+            <objectStoreV2>true</objectStoreV2>
+          </cloudHubDeployment>
         </configuration>
       </plugin>
     </plugins>
