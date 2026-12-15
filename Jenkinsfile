@@ -3,7 +3,7 @@ pipeline {
   tools { maven 'Maven_3_9' }
   parameters {
     booleanParam(name: 'DEPLOY_LOCAL', defaultValue: false,
-                 description: 'Deploy to a Mule runtime installed inside the Jenkins container (MULE_HOME below)')
+                 description: 'Deploy to a Mule runtime installed inside the Jenkins container (/opt/mule)')
   }
   stages {
     stage('Checkout') {
@@ -13,7 +13,7 @@ pipeline {
     }
     stage('Build') {
       steps {
-        sh 'mvn -f pom-local.xml clean package -DskipMunitTests'
+        sh 'mvn clean package -DskipMunitTests'
       }
     }
     stage('Archive jar') {
@@ -25,7 +25,7 @@ pipeline {
       when { expression { return params.DEPLOY_LOCAL } }
       steps {
         sh '''
-          mvn -f pom-local.xml deploy -DmuleDeploy -DskipMunitTests \
+          mvn deploy -DmuleDeploy -DskipMunitTests -Plocal \
             -Dmule.home=/opt/mule \
             -Dmule.version=4.6.0
           sleep 20
