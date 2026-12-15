@@ -29,7 +29,7 @@ pipeline {
             -Dmule.home=/opt/mule \
             -Dmule.version=4.6.0
           sleep 20
-          curl -s http://localhost:8081/hello
+          curl -s http://localhost:8082/hello
         '''
       }
     }
