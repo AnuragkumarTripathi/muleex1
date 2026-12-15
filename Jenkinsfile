@@ -1,37 +1,36 @@
 pipeline {
   agent any
   tools { maven 'Maven_3_9' }
+  parameters {
+    booleanParam(name: 'DEPLOY_LOCAL', defaultValue: false,
+                 description: 'Deploy to a Mule runtime installed inside the Jenkins container (MULE_HOME below)')
+  }
   stages {
     stage('Checkout') {
       steps {
         git branch: 'main', url: 'https://github.com/AnuragkumarTripathi/muleex1.git'
       }
     }
-    stage('Publish to Exchange') {
+    stage('Build') {
       steps {
-        withCredentials([usernamePassword(credentialsId: 'anypoint-creds',
-                                          usernameVariable: 'ANYPOINT_USER',
-                                          passwordVariable: 'ANYPOINT_PASS')]) {
-          sh 'mvn -s settings.xml clean deploy -DskipMunitTests'
-        }
+        sh 'mvn -f pom-local.xml clean package -DskipMunitTests'
       }
     }
-    stage('Deploy to CloudHub 2.0') {
+    stage('Archive jar') {
       steps {
-        withCredentials([usernamePassword(credentialsId: 'anypoint-creds',
-                                          usernameVariable: 'ANYPOINT_USER',
-                                          passwordVariable: 'ANYPOINT_PASS')]) {
-          sh '''
-            mvn -s settings.xml deploy -DmuleDeploy -DskipMunitTests \
-              -Dmule.version=4.6.0 \
-              -Danypoint.username="$ANYPOINT_USER" \
-              -Danypoint.password="$ANYPOINT_PASS" \
-              -Denv=Sandbox \
-              -Dtarget=Cloudhub-US-East-2 \
-              -Dappname=helloworld1 \
-              -DvCore=0.1 -Dworkers=1
-          '''
-        }
+        archiveArtifacts artifacts: 'target/*-mule-application.jar', fingerprint: true
+      }
+    }
+    stage('Deploy to local Mule (optional)') {
+      when { expression { return params.DEPLOY_LOCAL } }
+      steps {
+        sh '''
+          mvn -f pom-local.xml deploy -DmuleDeploy -DskipMunitTests \
+            -Dmule.home=/opt/mule \
+            -Dmule.version=4.6.0
+          sleep 20
+          curl -s http://localhost:8081/hello
+        '''
       }
     }
   }
