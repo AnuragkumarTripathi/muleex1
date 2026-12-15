@@ -31,15 +31,33 @@
         <extensions>true</extensions>
         <configuration>
           <classifier>mule-application</classifier>
-          <standaloneDeployment>
-            <muleHome>${mule.home}</muleHome>
-            <muleVersion>${mule.version}</muleVersion>
-            <applicationName>hello-world</applicationName>
-          </standaloneDeployment>
         </configuration>
       </plugin>
     </plugins>
   </build>
+
+  <!-- Only used for: mvn deploy -DmuleDeploy -Plocal -Dmule.home=/path/to/mule -->
+  <profiles>
+    <profile>
+      <id>local</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.mule.tools.maven</groupId>
+            <artifactId>mule-maven-plugin</artifactId>
+            <version>${mule.maven.plugin.version}</version>
+            <configuration>
+              <standaloneDeployment>
+                <muleHome>${mule.home}</muleHome>
+                <muleVersion>${mule.version}</muleVersion>
+                <applicationName>hello-world</applicationName>
+              </standaloneDeployment>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
 
   <dependencies>
     <dependency>
