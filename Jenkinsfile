@@ -23,7 +23,7 @@ pipeline {
     }
     stage('Snyk scan') {
       steps {
-        withCredentials([string(credentialsId: 'snyk-token', variable: 'SNYK_TOKEN')]) {
+        withCredentials([string(credentialsId: 'snyk-token', variable: 'snyk_uat.1fcad39e.eyJlIjoxNzk3NTI5MTQwLCJoIjoic255ay5pbyIsImoiOiJBYUo2eWxNN0RCaEtFUFVPLWxockl3IiwicyI6IlUwem91alQ2U0RlY2tnZkpYNDJWMmciLCJ0aWQiOiJBQUFBQUFBQUFBQUFBQUFBQUFBQUFBIn0.EvKAaTkJEiup-RCG96uBvScvWW5xZ3l-YGlVh94HFxe2BfM50e3pFONWm2L4C2gyfUsROiuB9KGo4JFL9vDTAg')]) {
           sh '''
             set -e
             ARCH=$(uname -m)
