@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core"
+      xmlns:http="http://www.mulesoft.org/schema/mule/http"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="
+        http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+        http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+
+  <configuration-properties file="config.yaml" />
+
+  <http:listener-config name="httpListenerConfig">
+    <http:listener-connection host="${http.host}" port="${http.port}" />
+  </http:listener-config>
+
+  <!-- GET http://localhost:8081/hello -->
+  <flow name="helloWorldFlow">
+    <http:listener config-ref="httpListenerConfig" path="/hello" allowedMethods="GET" />
+    <logger level="INFO" message="Hello World request received" />
+    <set-payload value="Hello World" mimeType="text/plain" />
+  </flow>
+</mule>
