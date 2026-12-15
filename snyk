@@ -1,0 +1,15 @@
+# Snyk (https://snyk.io) policy file.
+# Snyk reads this file automatically from the project root.
+version: v1.25.0
+
+# No vulnerabilities are ignored by default.
+# To ignore a specific finding after reviewing it, add its Snyk ID here with a
+# reason and an expiry date, for example:
+#
+# ignore:
+#   SNYK-JAVA-EXAMPLE-1234567:
+#     - '*':
+#         reason: 'Not exploitable in this app - reviewed by <name>'
+#         expires: 2027-03-31T00:00:00.000Z
+ignore: {}
+patch: {}
