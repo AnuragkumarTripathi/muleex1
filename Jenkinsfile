@@ -23,7 +23,7 @@ pipeline {
     }
     stage('Snyk scan') {
       steps {
-        withCredentials([string(credentialsId: 'snyk-token', variable: 'SNYK_TOKEN')]) {
+        withCredentials([string(credentialsId: 'snyk-api-token', variable: 'SNYK_TOKEN')]) {
           sh '''
             set -e
             ARCH=$(uname -m)
