@@ -16,6 +16,6 @@
   <flow name="helloWorldFlow">
     <http:listener config-ref="httpListenerConfig" path="/hello" allowedMethods="GET" />
     <logger level="INFO" message="Hello World request received" />
-    <set-payload value="Hello World" mimeType="text/plain" />
+    <set-payload value="Hello World1234" mimeType="text/plain" />
   </flow>
 </mule>
